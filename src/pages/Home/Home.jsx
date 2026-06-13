@@ -71,7 +71,7 @@ export default function Home() {
           <AboutTitle>WE CREATE<br/>WEARABLE OBJECTS.</AboutTitle>
           <AboutText>
             <p>STUDIO.F.H. is a jewelry brand<br/>that expresses the balance between opposites.</p>
-            <MoreLink href="#about">MORE ABOUT US →</MoreLink>
+            <MoreLink href="/about">MORE ABOUT US →</MoreLink>
           </AboutText>
         </AboutContent>
       </AboutSection>

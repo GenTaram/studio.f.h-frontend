@@ -1,9 +1,9 @@
-const express = require('express');
+/*const express = require('express');
 const path = require('path');
 const app = express();
 
 // JSON 데이터 파싱을 위한 설정
-app.use(express.json());
+app.use(express.json());*/
 
 // API 라우터 (예: /api/login, /api/cart 등 백엔드 기능)
 // app.use('/api', require('./server/routes')); 
@@ -23,7 +23,7 @@ app.use(express.json());
 // ----------------------------------------------------
 
 // 리액트 정적 파일 제공 (build 폴더)
-app.use(express.static(path.join(__dirname, 'build')));
+/*app.use(express.static(path.join(__dirname, 'build')));
 
 // 리액트 라우터를 위한 처리 (API나 정적 파일 외의 모든 요청은 index.html을 보냄)
 app.use((req, res) => {
@@ -32,4 +32,4 @@ app.use((req, res) => {
 
 app.listen(8080, () => {
   console.log('서버가 8080 포트에서 실행 중입니다!');
-});
+});*/
