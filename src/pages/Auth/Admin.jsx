@@ -9,7 +9,7 @@ export default function Admin() {
 
   // 1. 화면 켜질 때 전체 주문 내역 가져오기
   useEffect(() => {
-    fetch('http://localhost:5000/api/orders')
+    fetch('https://studio-f-h-backend.onrender.com/api/orders')
       .then((res) => res.json())
       .then((data) => {
         // 🚨 백엔드가 보낸 진짜 데이터의 정체를 콘솔에 찍어봅니다!

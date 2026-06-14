@@ -25,7 +25,7 @@ export default function MyPage() {
     setUser(parsedUser);
 
     // 🚨 여기를 수정했습니다! (앞에 도메인을 빼고 상대 경로로 변경)
-    fetch(`http://localhost:5000/api/orders/${parsedUser.email}`)
+    fetch(`https://studio-f-h-backend.onrender.com/api/orders/${parsedUser.email}`)
       .then((res) => {
         if (!res.ok) throw new Error('서버 응답 오류');
         return res.json();

@@ -25,7 +25,7 @@ export default function Login() {
     e.preventDefault(); // 새로고침 방지
 
     try {
-      const response = await fetch('http://localhost:5000/api/login', {
+      const response = await fetch('https://studio-f-h-backend.onrender.com/api/login', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

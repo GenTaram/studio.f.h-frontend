@@ -30,7 +30,7 @@ export default function Signup() {
 
     try {
       // 2. 뚫어놓은 백엔드 길로 데이터 쏘기
-      const response = await fetch('http://localhost:5000/api/signup', {
+      const response = await fetch('https://studio-f-h-backend.onrender.com/api/signup', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

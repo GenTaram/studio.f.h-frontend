@@ -18,8 +18,8 @@ export default function Shop() {
 // (기존 Shop.jsx의 useEffect 부분을 이걸로 바꿔주세요!)
   useEffect(() => {
     const fetchUrl = searchQuery 
-      ? `http://localhost:5000/api/products/search?q=${searchQuery}`
-      : 'http://localhost:5000/api/products';
+      ? `https://studio-f-h-backend.onrender.com/api/products/search?q=${searchQuery}`
+      : 'https://studio-f-h-backend.onrender.com/api/products';
 
     fetch(fetchUrl)
       .then((res) => res.json())

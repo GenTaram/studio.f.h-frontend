@@ -20,7 +20,7 @@ export default function ProductDetail() {
 
   // 1. 화면 켜질 때 백엔드(DB)에서 상품 데이터 가져오기
   useEffect(() => {
-    fetch(`http://localhost:5000/api/products/${id}`)
+    fetch(`https://studio-f-h-backend.onrender.com/api/products/${id}`)
       .then((res) => res.json())
       .then((data) => {
         setProduct(data);

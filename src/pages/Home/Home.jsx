@@ -11,7 +11,7 @@ export default function Home() {
 
   // 🚨 2. 화면이 처음 켜질 때 백엔드에서 데이터 가져오기
   useEffect(() => {
-    fetch('http://localhost:5000/api/products')
+    fetch('https://studio-f-h-backend.onrender.com/api/products')
       .then((res) => res.json())
       .then((data) => {
         if (Array.isArray(data)) {
