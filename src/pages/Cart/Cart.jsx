@@ -30,7 +30,7 @@ export default function Cart() {
   const shipping = cartItems.length > 0 ? 3000 : 0; // 상품이 하나라도 있으면 배송비 3000원
   const total = subtotal + shipping;
 
-   // 🛒 진짜 결제창 띄우는 장바구니 결제 함수 (최종.찐막.진짜최종)
+  // 🛒 진짜 결제창 띄우는 장바구니 결제 함수 (최종.찐막.진짜최종)
   const handleCheckout = async () => {
     if (cartItems.length === 0) {
       alert('장바구니가 비어 있습니다. 상품을 먼저 담아주세요!');
@@ -50,18 +50,23 @@ export default function Cart() {
     const orderName = cartItems.length > 1
       ? `${cartItems[0].name} 외 ${cartItems.length - 1}건`
       : cartItems[0].name;
-
+      
+    localStorage.setItem("tempOrderData", JSON.stringify({
+      total_price: total,
+      order_items: cartItems,
+      user_email: userEmail
+    }));
     // 2. 포트원 결제창 호출 데이터 (가장 안정적인 기본 카카오페이 셋팅)
     const data = {
       pg: "kakaopay",            // 카카오페이로 롤백!
-      pay_method: "card",        
-      merchant_uid: merchant_uid, 
-      name: orderName,           
+      pay_method: "card",
+      merchant_uid: merchant_uid,
+      name: orderName,
       //amount: total,
-      amount: 100,             
+      amount: 100,
       buyer_email: userEmail,
       buyer_name: userName,
-      buyer_tel: "010-0000-0000", 
+      buyer_tel: "010-0000-0000",
       m_redirect_url: window.location.origin + "/mypage"
     };
 
@@ -73,9 +78,9 @@ export default function Cart() {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              total_price: total,       
-              order_items: cartItems,    
-              user_email: userEmail     
+              total_price: total,
+              order_items: cartItems,
+              user_email: userEmail
             })
           });
 

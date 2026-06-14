@@ -1,17 +1,58 @@
 import React, { useState, useEffect } from 'react';
 import styled from 'styled-components';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import Navbar from '../../components/layout/navbar'; // 경로가 다르면 수정해주세요!
 import Footer from '../../components/layout/Footer';
 
 export default function MyPage() {
   const navigate = useNavigate();
+  const location = useLocation(); // 현재 주소창 확인을 위해 사용
   const [user, setUser] = useState(null);
   const [orders, setOrders] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  // 1. 로그인 상태 확인 및 주문 내역 가져오기
-    // 1. 로그인 상태 확인 및 주문 내역 가져오기
+  // ✨ [추가된 부분] 0. 모바일 결제 후 돌아왔을 때 DB에 저장하는 로직
+  useEffect(() => {
+    // 1. 모바일 결제 후 돌아왔는지 주소창 확인 (?imp_success=true)
+    const params = new URLSearchParams(location.search);
+    const isSuccess = params.get("imp_success");
+
+    if (isSuccess === "true") {
+      // 2. 아까 Cart.jsx에서 싸둔 짐(임시 데이터) 꺼내기
+      const tempOrder = localStorage.getItem("tempOrderData");
+      
+      if (tempOrder) {
+        const orderData = JSON.parse(tempOrder);
+
+        // 3. 백엔드로 주문 내역 쏘기!!
+        fetch('https://studio-f-h-backend.onrender.com/api/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(orderData)
+        })
+        .then(res => {
+          if (res.ok) {
+            alert('모바일 결제가 성공적으로 완료되었습니다! 🎉');
+            localStorage.removeItem("tempOrderData"); // 다 쓴 짐은 버리기
+            
+            // 주소창에 남은 ?imp_success=true 찌꺼기 글자들 깔끔하게 지우기
+            navigate('/mypage', { replace: true }); 
+            
+            // 방금 추가된 주문 내역이 바로 보이도록 새로고침
+            window.location.reload(); 
+          } else {
+            alert('DB 저장 중 에러가 발생했습니다.');
+          }
+        });
+      }
+    } else if (isSuccess === "false") {
+      alert('결제가 취소되었거나 실패했습니다.');
+      navigate('/mypage', { replace: true });
+    }
+  }, [location, navigate]);
+
+
+  // 1. 로그인 상태 확인 및 주문 내역 가져오기 (회원님 기존 코드 그대로!)
   useEffect(() => {
     const storedUser = localStorage.getItem('user');
     
@@ -24,7 +65,6 @@ export default function MyPage() {
     const parsedUser = JSON.parse(storedUser);
     setUser(parsedUser);
 
-    // 🚨 여기를 수정했습니다! (앞에 도메인을 빼고 상대 경로로 변경)
     fetch(`https://studio-f-h-backend.onrender.com/api/orders/${parsedUser.email}`)
       .then((res) => {
         if (!res.ok) throw new Error('서버 응답 오류');
