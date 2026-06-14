@@ -62,6 +62,7 @@ export default function Cart() {
       buyer_email: userEmail,
       buyer_name: userName,
       buyer_tel: "010-0000-0000", 
+      m_redirect_url: window.location.origin + "/mypage"
     };
 
     // 3. 결제창 띄우기
