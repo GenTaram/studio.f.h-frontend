@@ -185,7 +185,6 @@ export default function ProductDetail() {
           Stone : {product.stone} <br />
           Color : {product.color}
         </SpecTextSection>
-
         <Divider />
 
         <CareSection>
@@ -275,7 +274,7 @@ const Arrow = styled.div`
 const Thumb = styled.img`
   width: 60px;
   height: 60px;
-  object-fit: cover;
+  object-fit: contain;
   cursor: pointer;
   opacity: 0.5;
   transition: opacity 0.3s;
@@ -292,7 +291,7 @@ const MainImage = styled.div`
   align-items: center;
   overflow: hidden;
 
-  img { width: 100%; height: 100%; object-fit: cover; }
+  img { width: 100%; height: 100%; object-fit: contain; }
   
   @media (max-width: 768px) { aspect-ratio: 1/1; }
 `;
